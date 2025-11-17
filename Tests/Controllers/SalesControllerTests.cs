@@ -116,9 +116,9 @@ namespace TheChienHouse.Tests.Controllers
             // Act
             var result = await _controller.GetSales();
             // Assert
-            var actionResult = Assert.IsType<ActionResult<List<SaleResponse>>>(result);
+            var actionResult = Assert.IsType<ActionResult<List<SaleCreateResponse>>>(result);
             var okObjectResult = Assert.IsType<OkObjectResult>(actionResult.Result);
-            var returnValue = Assert.IsType<List<SaleResponse>>(okObjectResult.Value);
+            var returnValue = Assert.IsType<List<SaleCreateResponse>>(okObjectResult.Value);
             for (int i = 0; i < _testSales.Count; i++)
             {
                 Assert.Equal(_testSales[i].Id, returnValue[i].Id);
@@ -144,9 +144,9 @@ namespace TheChienHouse.Tests.Controllers
             // Act
             var result = await _controller.PostSale(testCreateRequest);
             // Assert
-            var actionResult = Assert.IsType<ActionResult<SaleResponse>>(result);
+            var actionResult = Assert.IsType<ActionResult<SaleCreateResponse>>(result);
             var createdAtActionResult = Assert.IsType<CreatedAtActionResult>(actionResult.Result);
-            var returnValue = Assert.IsType<SaleResponse>(createdAtActionResult.Value);
+            var returnValue = Assert.IsType<SaleCreateResponse>(createdAtActionResult.Value);
             Assert.Equal(_testSale.Id, returnValue.Id);
         }
     }

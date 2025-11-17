@@ -1,5 +1,6 @@
 ﻿
 using Microsoft.AspNetCore.Mvc;
+using Stripe;
 using TheChienHouse.Models;
 using TheChienHouse.Services;
 using static LineItemDTO;
@@ -23,14 +24,33 @@ namespace TheChienHouse.Controllers
         // POST: api/Sales
         // To protect from overposting attacks, see https://go.microsoft.com/fwlink/?linkid=2123754
         [HttpPost]
-        public async Task<ActionResult<SaleResponse>> PostSale(SaleRequest request)
+        public async Task<ActionResult<SaleCreateResponse>> PostSale(SaleRequest request)
         {
             if (!ModelState.IsValid)
                 return BadRequest(ModelState);
             Dictionary<Guid, Tuple<int, decimal>> lineItemDict = new Dictionary<Guid, Tuple<int, decimal>>();
-            List<LineItem> lineItems = await _lineItemService.CreateLineItemsAsync(lineItemDict);
+            List<Models.LineItem> lineItems = await _lineItemService.CreateLineItemsAsync(lineItemDict);
             Sale sale = await _saleService.CreateSaleAsync(lineItems, request.SaleDiscount);
-            return CreatedAtAction(nameof(PostSale), MapToResponse(sale));
+            var paymentIntentService = new PaymentIntentService();
+            var paymentIntent = await paymentIntentService.CreateAsync(new PaymentIntentCreateOptions
+            {
+                Amount = (long)(sale.Total * 100), // Convert to cents
+                Currency = "cad",
+                Customer = sale.CustomerID?.ToString(),
+                Description = $"Payment for Sale ID: {sale.Id}",
+                //Should I create a UsersController to manage customers? That way I can grab emails/phone numbers easily. 
+                //TODO: Add ReceiptEmail here
+                Metadata = new Dictionary<string, string>
+                {
+                    { "sale_id", sale.Id.ToString() }
+                }
+                
+            });
+            return CreatedAtAction(nameof(PostSale), new
+            {
+                Sale = MapToResponse(sale, paymentIntent.ClientSecret),
+                ClientSecret = paymentIntent.ClientSecret
+            });
         }
 
         [HttpGet]
@@ -41,14 +61,33 @@ namespace TheChienHouse.Controllers
             return Ok(response);
         }
 
+        private SaleCreateResponse MapToResponse(Sale sale, string clientSecret)
+        {
+            return new SaleCreateResponse
+            (
+                sale.Id,
+                sale.CustomerID,
+                sale.LineItems,
+                sale.Total,
+                sale.Discount,
+                clientSecret, // Frontend needs this to complete payment
+                sale.StripePaymentIntentId ?? string.Empty,
+                sale.PaymentStatus,
+                sale.CreatedAt,
+                sale.UpdatedAt
+            );
+        }
+
         private SaleResponse MapToResponse(Sale sale)
         {
             return new SaleResponse
             (
                 sale.Id,
+                sale.CustomerID,
                 sale.LineItems,
                 sale.Total,
                 sale.Discount,
+                sale.PaymentStatus,
                 sale.CreatedAt,
                 sale.UpdatedAt
             );

@@ -35,9 +35,13 @@ namespace TheChienHouse.Models
             {
                 entity.ToTable("Sales");
                 entity.Property(e => e.Id).HasColumnName("sale_id");
+                entity.Property(e => e.CustomerID).HasColumnName("customer_id");
                 entity.Property(e => e.Discount).HasColumnName("discount");
+                entity.Property(e => e.StripePaymentIntentId).HasColumnName("stripe_payment_intent_id");
+                entity.Property(e => e.PaymentStatus).HasColumnName("payment_status").HasConversion<string>();
                 entity.Property(e => e.CreatedAt).HasColumnName("created_at");
                 entity.Property(e => e.UpdatedAt).HasColumnName("updated_at");
+                entity.Property(e => e.PaidAt).HasColumnName("paid_at");
 
                 // Ignore computed property
                 entity.Ignore(e => e.Total);
