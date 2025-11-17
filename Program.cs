@@ -1,10 +1,16 @@
 using Microsoft.EntityFrameworkCore;
-using Pomelo.EntityFrameworkCore.MySql.Infrastructure;
 using TheChienHouse.Middleware;
 using TheChienHouse.Models;
 using TheChienHouse.Services;
+using Stripe;
 
 var builder = WebApplication.CreateBuilder(args);
+
+// Add Stripe configuration
+builder.Services.Configure<StripeSettings>(
+    builder.Configuration.GetSection("Stripe"));
+StripeConfiguration.ApiKey = builder.Configuration["Stripe:SecretKey"];
+
 
 // Add services to the DI container.
 builder.Services.AddCors(options =>
@@ -20,7 +26,6 @@ builder.Services.AddCors(options =>
         });
 });
 
-builder.Services.AddControllers();
 builder.Services.AddControllers()
     .AddJsonOptions(options =>
     {
@@ -34,9 +39,12 @@ builder.Services.AddDbContext<RetailContext>(options =>
     )
 );
 builder.Services.AddScoped<IMenuItemService, MenuItemService>();
+builder.Services.AddScoped<ILineItemService, LineItemService>();
 builder.Services.AddScoped<ISaleService, SaleService>();
 builder.Services.AddScoped<IEventFormService, EventFormService>();
 builder.Services.AddScoped<IContactFormService, ContactFormService>();
+builder.Services.AddScoped<IPaymentService, PaymentService>();
+
 // Add more services here as needed
 
 var app = builder.Build();
