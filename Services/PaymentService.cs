@@ -21,7 +21,7 @@ namespace TheChienHouse.Services
             var options = new PaymentIntentCreateOptions
             {
                 Amount = (long)(sale.Total * 100), // Convert to cents
-                Currency = "usd",
+                Currency = "cad",
                 AutomaticPaymentMethods = new PaymentIntentAutomaticPaymentMethodsOptions
                 {
                     Enabled = true,
