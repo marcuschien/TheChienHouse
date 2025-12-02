@@ -19,7 +19,8 @@ builder.Services.AddCors(options =>
         policy =>
         {
             policy
-                .WithOrigins("http://192.168.4.24:3000")  // Frontend URL
+                .WithOrigins("http://192.168.4.24:3000", "http://localhost:3000")  // Frontend URL
+                // Try using .AllowAnyOrigin() if there are issues with specific origins
                 .AllowAnyMethod()
                 .AllowAnyHeader()
                 .AllowCredentials();
@@ -30,6 +31,7 @@ builder.Services.AddControllers()
     .AddJsonOptions(options =>
     {
         options.JsonSerializerOptions.Converters.Add(new System.Text.Json.Serialization.JsonStringEnumConverter());
+        options.JsonSerializerOptions.PropertyNameCaseInsensitive = true;
     });
 builder.Services.AddOpenApi();
 builder.Services.AddDbContext<RetailContext>(options =>
