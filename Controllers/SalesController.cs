@@ -14,6 +14,7 @@ namespace TheChienHouse.Controllers
     {
         private readonly ISaleService _saleService;
         private readonly ILineItemService _lineItemService;
+        private readonly ILogger<SalesController> _logger = LoggerFactory.Create(builder => builder.AddConsole()).CreateLogger<SalesController>(); //TODO: Move me
 
         public SalesController(ISaleService saleService, ILineItemService lineItemService)
         {
@@ -26,9 +27,16 @@ namespace TheChienHouse.Controllers
         [HttpPost]
         public async Task<ActionResult<SaleCreateResponse>> PostSale(SaleRequest request)
         {
+            _logger.LogInformation($"PostSale called with Request ID: {request.LineItems}"); //TODO: Add IDs to each request for debugging.
             if (!ModelState.IsValid)
+            {
                 return BadRequest(ModelState);
+            }
             Dictionary<Guid, Tuple<int, decimal>> lineItemDict = new Dictionary<Guid, Tuple<int, decimal>>();
+            foreach (var lineItem in request.LineItems)
+            {
+                lineItemDict.Add(lineItem.MenuItemForSale, new Tuple<int, decimal>(lineItem.Quantity, lineItem.Discount));
+            }
             List<Models.LineItem> lineItems = await _lineItemService.CreateLineItemsAsync(lineItemDict);
             Sale sale = await _saleService.CreateSaleAsync(lineItems, request.SaleDiscount);
             var paymentIntentService = new PaymentIntentService();
