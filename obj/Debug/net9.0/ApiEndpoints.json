@@ -15,7 +15,33 @@
     ],
     "ReturnTypes": [
       {
+        "Type": "TheChienHouse.Models.ContactFormDTO\u002BContactFormResponse",
+        "MediaTypes": [
+          "text/plain",
+          "application/json",
+          "text/json"
+        ],
+        "StatusCode": 200
+      }
+    ]
+  },
+  {
+    "ContainingType": "TheChienHouse.Controllers.ContactFormsController",
+    "Method": "MapToResponse",
+    "RelativePath": "api/ContactForms",
+    "HttpMethod": "",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "contactForm",
         "Type": "TheChienHouse.Models.ContactForm",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": [
+      {
+        "Type": "TheChienHouse.Models.ContactFormDTO\u002BContactFormResponse",
         "MediaTypes": [
           "text/plain",
           "application/json",
@@ -34,7 +60,7 @@
     "Order": 0,
     "Parameters": [
       {
-        "Name": "clientId",
+        "Name": "ClientId",
         "Type": "System.Guid",
         "IsRequired": true
       }
@@ -50,14 +76,14 @@
     "Order": 0,
     "Parameters": [
       {
-        "Name": "id",
+        "Name": "Id",
         "Type": "System.Guid",
         "IsRequired": true
       }
     ],
     "ReturnTypes": [
       {
-        "Type": "TheChienHouse.Models.ContactForm",
+        "Type": "TheChienHouse.Models.ContactFormDTO\u002BContactFormResponse",
         "MediaTypes": [
           "text/plain",
           "application/json",
@@ -76,7 +102,7 @@
     "Order": 0,
     "Parameters": [
       {
-        "Name": "id",
+        "Name": "Id",
         "Type": "System.Guid",
         "IsRequired": true
       }
@@ -86,30 +112,30 @@
   {
     "ContainingType": "TheChienHouse.Controllers.ContactFormsController",
     "Method": "GetContactForms",
-    "RelativePath": "api/ContactForms/forms/{clientId}\u0026{startDate}\u0026{endDate}",
+    "RelativePath": "api/ContactForms/forms",
     "HttpMethod": "GET",
     "IsController": true,
     "Order": 0,
     "Parameters": [
       {
-        "Name": "clientId",
+        "Name": "ClientId",
         "Type": "System.Nullable\u00601[[System.Guid, System.Private.CoreLib, Version=9.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]]",
-        "IsRequired": true
+        "IsRequired": false
       },
       {
-        "Name": "startDate",
+        "Name": "StartDate",
         "Type": "System.Nullable\u00601[[System.DateTime, System.Private.CoreLib, Version=9.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]]",
-        "IsRequired": true
+        "IsRequired": false
       },
       {
-        "Name": "endDate",
+        "Name": "EndDate",
         "Type": "System.Nullable\u00601[[System.DateTime, System.Private.CoreLib, Version=9.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]]",
-        "IsRequired": true
+        "IsRequired": false
       }
     ],
     "ReturnTypes": [
       {
-        "Type": "System.Collections.Generic.IEnumerable\u00601[[TheChienHouse.Models.ContactForm, TheChienHouse, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]",
+        "Type": "TheChienHouse.Models.ContactFormDTO\u002BContactFormsResponse",
         "MediaTypes": [
           "text/plain",
           "application/json",
@@ -135,7 +161,7 @@
     ],
     "ReturnTypes": [
       {
-        "Type": "TheChienHouse.Models.EventForm",
+        "Type": "TheChienHouse.Models.EventFormDTO\u002BEventFormCreateResponse",
         "MediaTypes": [
           "text/plain",
           "application/json",
@@ -161,7 +187,7 @@
     ],
     "ReturnTypes": [
       {
-        "Type": "TheChienHouse.Models.EventForm",
+        "Type": "TheChienHouse.Models.EventFormDTO\u002BEventFormCreateResponse",
         "MediaTypes": [
           "text/plain",
           "application/json",
@@ -180,14 +206,19 @@
     "Order": 0,
     "Parameters": [
       {
+        "Name": "request",
+        "Type": "TheChienHouse.Models.EventFormDTO\u002BEventFormRequest",
+        "IsRequired": true
+      },
+      {
         "Name": "id",
-        "Type": "System.Guid",
+        "Type": "",
         "IsRequired": true
       }
     ],
     "ReturnTypes": [
       {
-        "Type": "TheChienHouse.Models.EventForm",
+        "Type": "TheChienHouse.Models.EventFormDTO\u002BEventFormResponse",
         "MediaTypes": [
           "text/plain",
           "application/json",
@@ -206,29 +237,34 @@
     "Order": 0,
     "Parameters": [
       {
+        "Name": "request",
+        "Type": "TheChienHouse.Models.EventFormDTO\u002BEventFormRequest",
+        "IsRequired": true
+      },
+      {
         "Name": "clientId",
-        "Type": "System.Nullable\u00601[[System.Guid, System.Private.CoreLib, Version=9.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]]",
+        "Type": "",
         "IsRequired": true
       },
       {
         "Name": "status",
-        "Type": "System.String",
+        "Type": "",
         "IsRequired": true
       },
       {
         "Name": "startDate",
-        "Type": "System.Nullable\u00601[[System.DateTime, System.Private.CoreLib, Version=9.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]]",
+        "Type": "",
         "IsRequired": true
       },
       {
         "Name": "endDate",
-        "Type": "System.Nullable\u00601[[System.DateTime, System.Private.CoreLib, Version=9.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]]",
+        "Type": "",
         "IsRequired": true
       }
     ],
     "ReturnTypes": [
       {
-        "Type": "System.Collections.Generic.IEnumerable\u00601[[TheChienHouse.Models.EventForm, TheChienHouse, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]",
+        "Type": "TheChienHouse.Models.EventFormDTO\u002BEventFormsResponse",
         "MediaTypes": [
           "text/plain",
           "application/json",
@@ -247,19 +283,14 @@
     "Order": 0,
     "Parameters": [
       {
-        "Name": "name",
-        "Type": "System.String",
-        "IsRequired": false
-      },
-      {
-        "Name": "dishType",
-        "Type": "System.String",
-        "IsRequired": false
+        "Name": "request",
+        "Type": "TheChienHouse.Models.MenuItemDTO\u002BGetMenuItemsRequest",
+        "IsRequired": true
       }
     ],
     "ReturnTypes": [
       {
-        "Type": "System.Collections.Generic.IEnumerable\u00601[[TheChienHouse.Models.MenuItem, TheChienHouse, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]",
+        "Type": "TheChienHouse.Models.MenuItemDTO\u002BMenuItemsResponse",
         "MediaTypes": [
           "text/plain",
           "application/json",
@@ -279,13 +310,13 @@
     "Parameters": [
       {
         "Name": "request",
-        "Type": "TheChienHouse.Models.MenuItemDTO\u002BMenuItemCreateRequest",
+        "Type": "TheChienHouse.Models.MenuItemDTO\u002BCreateMenuItemRequest",
         "IsRequired": true
       }
     ],
     "ReturnTypes": [
       {
-        "Type": "TheChienHouse.Models.MenuItem",
+        "Type": "TheChienHouse.Models.MenuItemDTO\u002BMenuItemResponse",
         "MediaTypes": [
           "text/plain",
           "application/json",
@@ -297,7 +328,7 @@
   },
   {
     "ContainingType": "TheChienHouse.Controllers.MenuItemsController",
-    "Method": "UpdateMenuItem",
+    "Method": "UpdateMenuItems",
     "RelativePath": "api/MenuItems",
     "HttpMethod": "PUT",
     "IsController": true,
@@ -305,13 +336,13 @@
     "Parameters": [
       {
         "Name": "request",
-        "Type": "TheChienHouse.Models.MenuItemDTO\u002BMenuItemUpdateRequest",
+        "Type": "TheChienHouse.Models.MenuItemDTO\u002BUpdateMenuItemRequest",
         "IsRequired": true
       }
     ],
     "ReturnTypes": [
       {
-        "Type": "TheChienHouse.Models.MenuItem",
+        "Type": "TheChienHouse.Models.MenuItemDTO\u002BMenuItemsResponse",
         "MediaTypes": [
           "text/plain",
           "application/json",
@@ -330,14 +361,50 @@
     "Order": 0,
     "Parameters": [
       {
+        "Name": "request",
+        "Type": "TheChienHouse.Models.MenuItemDTO\u002BMenuItemRequest",
+        "IsRequired": true
+      },
+      {
         "Name": "id",
-        "Type": "System.Int64",
+        "Type": "",
         "IsRequired": true
       }
     ],
     "ReturnTypes": [
       {
-        "Type": "TheChienHouse.Models.MenuItem",
+        "Type": "TheChienHouse.Models.MenuItemDTO\u002BMenuItemResponse",
+        "MediaTypes": [
+          "text/plain",
+          "application/json",
+          "text/json"
+        ],
+        "StatusCode": 200
+      }
+    ]
+  },
+  {
+    "ContainingType": "TheChienHouse.Controllers.MenuItemsController",
+    "Method": "DeleteMenuItem",
+    "RelativePath": "api/MenuItems/{id}",
+    "HttpMethod": "DELETE",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "request",
+        "Type": "TheChienHouse.Models.MenuItemDTO\u002BMenuItemRequest",
+        "IsRequired": true
+      },
+      {
+        "Name": "id",
+        "Type": "",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": [
+      {
+        "Type": "System.Boolean",
         "MediaTypes": [
           "text/plain",
           "application/json",
@@ -357,13 +424,13 @@
     "Parameters": [
       {
         "Name": "request",
-        "Type": "TheChienHouse.Models.SaleDTO\u002BSaleCreateRequest",
+        "Type": "TheChienHouse.Models.SaleDTO\u002BSaleRequest",
         "IsRequired": true
       }
     ],
     "ReturnTypes": [
       {
-        "Type": "TheChienHouse.Models.Sale",
+        "Type": "TheChienHouse.Models.SaleDTO\u002BSaleCreateResponse",
         "MediaTypes": [
           "text/plain",
           "application/json",
@@ -372,5 +439,35 @@
         "StatusCode": 200
       }
     ]
+  },
+  {
+    "ContainingType": "TheChienHouse.Controllers.SalesController",
+    "Method": "GetSales",
+    "RelativePath": "api/Sales",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [],
+    "ReturnTypes": [
+      {
+        "Type": "System.Collections.Generic.List\u00601[[TheChienHouse.Models.SaleDTO\u002BSaleResponse, TheChienHouse, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]",
+        "MediaTypes": [
+          "text/plain",
+          "application/json",
+          "text/json"
+        ],
+        "StatusCode": 200
+      }
+    ]
+  },
+  {
+    "ContainingType": "TheChienHouse.Controllers.StripeWebhookController",
+    "Method": "HandleWebhook",
+    "RelativePath": "api/StripeWebhook",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [],
+    "ReturnTypes": []
   }
 ]
