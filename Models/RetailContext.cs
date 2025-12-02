@@ -2,7 +2,8 @@
 
 namespace TheChienHouse.Models
 {
-    public class RetailContext : DbContext
+    public class 
+        RetailContext : DbContext
     {
         public RetailContext(DbContextOptions<RetailContext> options)
             : base(options)
